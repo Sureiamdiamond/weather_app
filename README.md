@@ -1,48 +1,55 @@
-# Weather_App
+# 🌦 Weather App
 
-Flutter app to view the weather in any city - Parsa Banitaba
+A Flutter weather app: search any city and get current conditions plus hourly and daily forecasts, with a redesigned animated UI, a compass, a Jalali (Persian) date converter and a Gemini chat page. University project, Islamic Azad University, Tehran West (spring 2025).
 
-## Getting Started
+> **Credits:** the app started from [AkhrievSuleym/weather_app](https://github.com/AkhrievSuleym/weather_app), which provided the Clean Architecture + BLoC base (forecast and search). I redesigned the UI and added the features listed under *What I added*.
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+- 🔎 **City search** with the WeatherAPI search endpoint
+- 🌡 **Current weather** plus **hourly and multi-day forecasts**
+- ☀️ Widgets for **UV index, sunrise/sunset, moonset, humidity, pressure and wind**
+- 📴 **Offline fallback**: the last forecast is cached with `shared_preferences` and shown when there is no connection
+- 🧭 **Compass** page (`flutter_compass`, with permission handling)
+- 📅 **Gregorian ⇄ Jalali date converter** (`shamsi_date`)
+- 🤖 **Gemini chat** page (`flutter_gemini`)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### What I added on top of the base
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Redesigned home screen: flip cards, 3D/tilt images, bouncing widgets and gradient styles
+- Detail widgets: UV index, sunrise/sunset/moonset, progress bars and weather-icon widgets
+- App menu with Compass, Date Conversion, Gemini and Info pages
+- Double-tap-to-exit, error and loading states, generated assets/fonts (`flutter_gen`)
+- Moved the Gemini key out of the code into `--dart-define`
 
-## Gemini API key
+## 🏗 Architecture
 
-The Gemini chat screen reads its key at build time, so no key lives in the repo:
+Clean Architecture in three layers, with BLoC for state:
 
 ```
-flutter run --dart-define=GEMINI_API_KEY=your_key
+lib/feature/
+├── data/          # remote + local data sources, models, repository impl
+├── domain/        # entities, repository contracts, use cases (GetForecast, SearchLocation)
+├── presentation/  # ForecastBloc, SearchBloc, pages, widgets, styles
+└── service/       # get_it + injectable dependency injection
 ```
 
-## Dependencies
+Failures are returned as `dartz` `Either` values.
 
-<details>
-     <summary> Click to expand </summary>
+**Main packages:** flutter_bloc · get_it · injectable · dartz · equatable · http · envied · shared_preferences · internet_connection_checker · go_router · flutter_gemini · shamsi_date · flutter_compass · weather_icons · flutter_tilt · animations
 
-* [cupertino_icons](https://pub.dev/packages/cupertino_icons)
-* [dartz](https://pub.dev/packages/dartz)
-* [http](https://pub.dev/packages/http)
-* [equatable](https://pub.dev/packages/equatable)
-* [envied](https://pub.dev/packages/envied)
-* [injectable](https://pub.dev/packages/injectable)
-* [internet_connection_checker](https://pub.dev/packages/internet_connection_checker)
-* [flutter_bloc](https://pub.dev/packages/flutter_bloc)
-* [get_it](https://pub.dev/packages/get_it)
-* [injectable_generator](https://pub.dev/packages/injectable_generator)
-* [animated_emoji](https://pub.dev/packages/animated_emoji)
-* [weather_icons](https://pub.dev/packages/weather_icons)
-* [shared_preferences](https://pub.dev/packages/shared_preferences)
-* [logger](https://pub.dev/packages/logger)
-* [font_awesome_flutter](https://pub.dev/packages/font_awesome_flutter)
-* [go_router](https://pub.dev/packages/go_router)
-* [animations](https://pub.dev/packages/animations)
-  </details>
+## 🚀 Run it
+
+1. Get a free [WeatherAPI](https://www.weatherapi.com/) key and set it as `forecastApiKey` in `lib/env/env.dart` (the placeholder value is `"apikey"`)
+2. Generate code:
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+3. Run, passing your Gemini key at build time (no key is stored in the repo):
+   ```bash
+   flutter run --dart-define=GEMINI_API_KEY=your_key
+   ```
+
+---
+
+Made by **[Parsa Banitaba](https://parsabanitaba.ir)** · [LinkedIn](https://www.linkedin.com/in/parsabanitaba/)
